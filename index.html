@@ -130,12 +130,20 @@
     box-shadow: var(--shadow-sm);
   }
   .map-frame-wrap {
+    position: relative;
+    height: 272px;
     background-color: #ffffff !important; border: 1.5px solid #cbd5e1; border-radius: 14px;
     overflow: hidden; padding: 0;
   }
+  .map-underlay {
+    position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block;
+    background-color: #ffffff !important;
+  }
   .map-frame {
+    position: relative; z-index: 2;
     width: 100%; height: 272px; border: 0; display: block;
-    background-color: #ffffff !important; filter: none !important; color-scheme: light only !important;
+    background-color: transparent !important; filter: none !important; color-scheme: light only !important;
+    opacity: 0; transition: opacity 0.25s ease;
   }
 
   section.sec { padding: 60px 5vw; }
@@ -294,9 +302,31 @@
       </div>
 
       <div class="map-frame-wrap">
+        <!-- Crisp White Street Map Underlay (renders at 0ms offline & while live Google Maps tiles stream) -->
+        <svg class="map-underlay" viewBox="0 0 600 272" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="272" fill="#f8fafc"/>
+          <path d="M0 195 Q 175 135 310 175 T 600 235 L 600 272 L 0 272 Z" fill="#e0f2fe" opacity="0.65"/>
+          <path d="M-10 178 Q 165 118 308 164 T 610 225" fill="none" stroke="#bae6fd" stroke-width="18"/>
+          <g stroke="#e2e8f0" stroke-width="9" fill="none">
+            <path d="M75 0 L215 272"/><path d="M180 0 L385 272"/><path d="M325 0 L535 272"/>
+            <path d="M0 95 L600 32"/><path d="M0 150 L600 84"/><path d="M110 272 L525 18"/>
+          </g>
+          <path d="M145 0 L435 272" stroke="#fde68a" stroke-width="12" fill="none"/>
+          <path d="M145 0 L435 272" stroke="#ffffff" stroke-width="8" fill="none"/>
+          <text x="342" y="168" fill="#475569" font-size="11" font-weight="700" transform="rotate(41 342 168)">İsmet İnönü 1. Cd.</text>
+          <text x="165" y="182" fill="#0284c7" font-size="11" font-weight="700" transform="rotate(18 165 182)">Porsuk Çayı / Bulvarı</text>
+          <text x="415" y="76" fill="#64748b" font-size="10.5" font-weight="700">Hoşnudiye Mah.</text>
+          <!-- Red Location Pin at No:31 Sakinler Apt. -->
+          <circle cx="300" cy="136" r="22" fill="rgba(239,68,68,0.16)"/>
+          <path d="M300 104 C289 104 281 112 281 123 C281 137 300 154 300 154 C300 154 319 137 319 123 C319 112 311 104 300 104 Z" fill="#dc2626" stroke="#ffffff" stroke-width="2.5"/>
+          <circle cx="300" cy="122" r="6" fill="#ffffff"/>
+          <rect x="198" y="66" width="204" height="28" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="300" y="84" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">Dt. Ercan Kadıoğlu • No:31 K:3 D:5</text>
+        </svg>
         <iframe
           class="map-frame"
           loading="eager"
+          onload="this.style.opacity='1'"
           referrerpolicy="no-referrer-when-downgrade"
           src="https://maps.google.com/maps?q=39.777776,30.51563&hl=tr&z=17&output=embed">
         </iframe>
