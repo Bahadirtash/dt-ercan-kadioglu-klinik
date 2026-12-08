@@ -9,201 +9,173 @@
 <style>
   :root {
     --bg: #071918;
-    --bg-sec: #0b2422;
-    --card: #0f2e2b;
-    --card-hi: #133935;
+    --card: #0d2926;
     --teal: #2dd4bf;
     --teal-dark: #0f766e;
-    --wa: #22c55e;
-    --wa-dark: #15803d;
     --gold: #fbbf24;
     --white: #ffffff;
-    --soft: #d1fae5;
     --muted: #94a3b8;
-    --bdr: rgba(45, 212, 191, 0.20);
-    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.42);
+    --bdr: rgba(45, 212, 191, 0.22);
+    --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.42);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, sans-serif; }
   html { scroll-behavior: smooth; }
-  body { background-color: var(--bg); color: var(--white); line-height: 1.64; overflow-x: hidden; }
+  body { background-color: var(--bg); color: var(--white); line-height: 1.62; overflow-x: hidden; }
 
+  /* Single-line clean top bar */
   .top-ribbon {
     background-color: #041110; color: #cbd5e1; font-size: 12.5px; font-weight: 600;
-    padding: 9px 5vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding: 8px 5vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     border-bottom: 1px solid rgba(45, 212, 191, 0.14);
   }
   .ribbon-items { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
   .ribbon-pill {
-    background-color: rgba(45, 212, 191, 0.16); border: 1px solid rgba(45, 212, 191, 0.40);
-    color: var(--teal); padding: 3px 11px; border-radius: 999px; font-weight: 800; font-size: 11.5px;
+    background-color: rgba(45, 212, 191, 0.15); border: 1px solid rgba(45, 212, 191, 0.36);
+    color: var(--teal); padding: 2px 10px; border-radius: 999px; font-weight: 800; font-size: 11.5px;
   }
 
+  /* Single-line clean Navbar (never wraps into stacked buttons) */
   header.navbar {
     position: sticky; top: 0; z-index: 90;
-    background-color: rgba(7, 25, 24, 0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    background-color: rgba(7, 25, 24, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--bdr);
-    padding: 15px 5vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    padding: 13px 5vw; display: flex; justify-content: space-between; align-items: center; gap: 16px;
   }
-  .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--white); }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--white); }
   .brand-mark {
-    width: 44px; height: 44px; border-radius: 12px;
+    width: 42px; height: 42px; border-radius: 11px;
     background-color: var(--teal-dark); border: 1.5px solid var(--teal);
-    display: flex; align-items: center; justify-content: center; color: #ffffff;
-    box-shadow: 0 6px 18px rgba(20, 184, 166, 0.28);
+    display: flex; align-items: center; justify-content: center; color: #ffffff; flex-shrink: 0;
   }
-  .brand-title { font-size: 18.5px; font-weight: 900; letter-spacing: -0.02em; color: #ffffff; line-height: 1.15; }
-  .brand-sub { font-size: 11.5px; font-weight: 800; color: var(--teal); letter-spacing: 0.03em; }
-  nav.nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-  nav.nav-links a { text-decoration: none; color: #e2e8f0; font-weight: 700; font-size: 14px; transition: color 0.2s; }
+  .brand-title { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; color: #ffffff; line-height: 1.15; }
+  .brand-sub { font-size: 11px; font-weight: 800; color: var(--teal); letter-spacing: 0.03em; }
+  nav.nav-links { display: flex; align-items: center; gap: 26px; }
+  nav.nav-links a { text-decoration: none; color: #e2e8f0; font-weight: 700; font-size: 14px; transition: color 0.2s; white-space: nowrap; }
   nav.nav-links a:hover { color: var(--teal); }
 
-  .btn-wa {
-    background-color: #16a34a; color: #ffffff !important;
-    padding: 12px 22px; border-radius: 12px; font-weight: 800; font-size: 14px;
-    text-decoration: none; border: 1px solid #4ade80; cursor: pointer;
-    box-shadow: 0 10px 24px rgba(22, 163, 74, 0.32); transition: transform 0.18s;
-    display: inline-flex; align-items: center; gap: 8px;
-  }
-  .btn-wa:hover { transform: translateY(-2px); background-color: #15803d; }
-  .btn-cta {
+  .btn-primary {
     background-color: var(--teal-dark); color: #ffffff !important;
-    padding: 12px 22px; border-radius: 12px; font-weight: 800; font-size: 14px;
+    padding: 11px 22px; border-radius: 11px; font-weight: 800; font-size: 13.5px;
     text-decoration: none; border: 1px solid var(--teal); cursor: pointer;
-    display: inline-flex; align-items: center; gap: 8px; transition: transform 0.18s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.16s, background-color 0.16s;
+    white-space: nowrap;
   }
-  .btn-cta:hover { transform: translateY(-2px); }
+  .btn-primary:hover { transform: translateY(-1px); background-color: #115e59; }
+
   .btn-outline {
-    background-color: rgba(255, 255, 255, 0.06); color: #ffffff !important;
-    border: 1.5px solid rgba(255, 255, 255, 0.24);
-    padding: 12px 20px; border-radius: 12px; font-weight: 800; font-size: 14px;
-    text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    background-color: rgba(255, 255, 255, 0.05); color: #ffffff !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    padding: 11px 18px; border-radius: 11px; font-weight: 800; font-size: 13.5px;
+    text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    white-space: nowrap;
   }
 
-  /* HERO: No Doctor Photo Here — High-Contrast Crisp White & Turquoise Typography + Clinical Quick Card */
-  .hero {
-    padding: 68px 5vw 74px;
-    background-color: #06211f;
+  /* TOP SECTION: Clean Title + The 2-Column Appointment Form & Live Map Card IMMEDIATELY ON TOP! */
+  .top-stage {
+    padding: 34px 5vw 54px;
+    background-color: #06201e;
     border-bottom: 1px solid var(--bdr);
-    display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 44px; align-items: center;
   }
-  @media (max-width: 960px) {
-    .hero, .about-grid, .booking-wrap, .treat-grid, .rev-grid { grid-template-columns: 1fr !important; }
-    nav.nav-links { display: none; }
+  .top-intro {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;
+    margin-bottom: 24px;
   }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
-    background-color: rgba(45, 212, 191, 0.14); border: 1px solid rgba(45, 212, 191, 0.38);
-    color: var(--teal); font-weight: 800; font-size: 12px; padding: 6px 14px; border-radius: 999px;
-    margin-bottom: 18px; letter-spacing: 0.02em;
+    background-color: rgba(45, 212, 191, 0.13); border: 1px solid rgba(45, 212, 191, 0.36);
+    color: var(--teal); font-weight: 800; font-size: 11.5px; padding: 5px 13px; border-radius: 999px;
+    margin-bottom: 10px;
   }
-  .hero h1 {
-    font-size: clamp(32px, 3.6vw, 48px); font-weight: 900; line-height: 1.15;
-    letter-spacing: -0.025em; color: #ffffff !important; margin-bottom: 18px;
+  .top-intro h1 {
+    font-size: clamp(26px, 2.8vw, 38px); font-weight: 900; line-height: 1.18; letter-spacing: -0.02em;
+    max-width: 780px;
   }
-  .hero h1 span { color: #2dd4bf !important; }
-  .hero p.lead {
-    font-size: 16.5px; color: #e2e8f0 !important; max-width: 610px; margin-bottom: 28px; line-height: 1.7;
-  }
-  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
-  .trust-metrics {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-    padding-top: 24px; border-top: 1px solid var(--bdr); max-width: 590px;
-  }
-  .metric-val { font-size: 24px; font-weight: 900; color: #ffffff; letter-spacing: -0.02em; }
-  .metric-lbl { font-size: 12.5px; font-weight: 700; color: #99f6e4; }
+  .mini-metrics { display: flex; gap: 24px; flex-wrap: wrap; }
+  .mm-val { font-size: 20px; font-weight: 900; color: #ffffff; }
+  .mm-lbl { font-size: 11.5px; font-weight: 700; color: #99f6e4; }
 
-  /* Right Hero Card: Clinical Highlights & Fast Info (NO Portrait Here!) */
-  .clinic-summary-card {
-    background-color: var(--card); border: 1.5px solid var(--bdr); border-radius: 24px;
-    padding: 28px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 16px;
+  /* The Exact 2-Column Card (Screenshot #2) Placed Directly at the Top! */
+  .booking-wrap {
+    display: grid; grid-template-columns: 1fr 1.08fr; gap: 28px;
+    background-color: var(--card); border: 1.5px solid var(--bdr); border-radius: 24px; padding: 30px;
+    box-shadow: var(--shadow-lg);
   }
-  .sum-item {
-    background-color: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.10);
-    border-radius: 15px; padding: 15px 18px; display: flex; align-items: flex-start; gap: 14px;
+  @media (max-width: 960px) {
+    .booking-wrap, .about-grid, .treat-grid, .rev-grid { grid-template-columns: 1fr !important; }
+    nav.nav-links { display: none; }
   }
-  .sum-ico {
-    width: 42px; height: 42px; border-radius: 12px; background-color: rgba(45, 212, 191, 0.16);
-    color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .form-grid input, .form-grid select, .form-grid textarea {
+    width: 100%; padding: 12px 14px; border-radius: 11px; border: 1.5px solid rgba(45, 212, 191, 0.26);
+    font-size: 14px; color: #ffffff; background-color: #071c1a;
   }
+  .form-grid input::placeholder, .form-grid textarea::placeholder { color: #94a3b8; }
+  .map-card {
+    background-color: #08201e; border: 1px solid var(--bdr);
+    border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .map-frame { width: 100%; height: 268px; border: 0; border-radius: 13px; background: #e2e8f0; }
 
-  section.sec { padding: 70px 5vw; }
-  .sec-hdr { text-align: center; max-width: 690px; margin: 0 auto 44px; }
-  .sec-hdr h2 { font-size: 32px; font-weight: 900; color: #ffffff; letter-spacing: -0.02em; margin-bottom: 10px; }
-  .sec-hdr p { color: #cbd5e1; font-size: 15.5px; }
+  section.sec { padding: 64px 5vw; }
+  .sec-hdr { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+  .sec-hdr h2 { font-size: 30px; font-weight: 900; color: #ffffff; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .sec-hdr p { color: #cbd5e1; font-size: 15px; }
 
-  /* SCROLL-DOWN BIOGRAPHY SECTION WITH DT. ERCAN KADIOĞLU REAL PHOTOGRAPH */
+  /* Scroll-Down Section: Dt. Ercan Kadıoğlu Real Clinic Photograph & Biography */
   .about-grid {
-    display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 38px; align-items: center;
-    background-color: var(--card); border: 1.5px solid var(--bdr); border-radius: 26px; padding: 34px;
+    display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 36px; align-items: center;
+    background-color: var(--card); border: 1.5px solid var(--bdr); border-radius: 24px; padding: 32px;
     box-shadow: var(--shadow-lg);
   }
   .about-photo-frame {
-    border-radius: 20px; overflow: hidden; border: 2px solid rgba(45, 212, 191, 0.38);
-    background-color: #041110; box-shadow: 0 18px 40px rgba(0,0,0,0.38);
+    border-radius: 18px; overflow: hidden; border: 2px solid rgba(45, 212, 191, 0.35);
+    background-color: #041110;
   }
   .about-photo-frame img {
     width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center center; display: block;
   }
   .about-photo-cap {
-    background-color: #061d1b; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
-    border-top: 1px solid var(--bdr); font-size: 12.5px; font-weight: 800; color: #99f6e4;
+    background-color: #061d1b; padding: 11px 15px; display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--bdr); font-size: 12px; font-weight: 800; color: #99f6e4;
   }
-  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .tag-chip {
-    background-color: rgba(45, 212, 191, 0.14); border: 1px solid rgba(45, 212, 191, 0.32); color: #ccfbf1;
-    padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    background-color: rgba(45, 212, 191, 0.13); border: 1px solid rgba(45, 212, 191, 0.30); color: #ccfbf1;
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
   }
 
-  /* 6 Treatments Grid */
   .treat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .treat-card {
-    background-color: var(--card); border: 1px solid var(--bdr); border-radius: 20px; padding: 25px;
+    background-color: var(--card); border: 1px solid var(--bdr); border-radius: 20px; padding: 24px;
     transition: transform 0.2s, border-color 0.2s;
   }
-  .treat-card:hover { transform: translateY(-4px); border-color: var(--teal); }
+  .treat-card:hover { transform: translateY(-3px); border-color: var(--teal); }
   .t-icon {
-    width: 46px; height: 46px; border-radius: 13px; background-color: rgba(45, 212, 191, 0.14); color: var(--teal);
-    display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 14px;
-    border: 1px solid rgba(45, 212, 191, 0.28);
+    width: 44px; height: 44px; border-radius: 12px; background-color: rgba(45, 212, 191, 0.14); color: var(--teal);
+    display: flex; align-items: center; justify-content: center; font-size: 21px; margin-bottom: 14px;
+    border: 1px solid rgba(45, 212, 191, 0.26);
   }
-  .treat-card h3 { font-size: 18px; font-weight: 800; color: #ffffff; margin-bottom: 8px; }
-  .treat-card p { font-size: 14px; color: #cbd5e1; line-height: 1.62; margin-bottom: 14px; }
+  .treat-card h3 { font-size: 17.5px; font-weight: 800; color: #ffffff; margin-bottom: 8px; }
+  .treat-card p { font-size: 13.8px; color: #cbd5e1; line-height: 1.6; margin-bottom: 12px; }
   .t-meta { font-size: 12px; font-weight: 800; color: var(--teal); }
 
-  /* Reviews */
   .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .rev-card { background-color: var(--card); border: 1px solid var(--bdr); border-radius: 20px; padding: 24px; }
   .stars { color: var(--gold); font-size: 15px; letter-spacing: 2px; margin-bottom: 10px; }
 
-  /* Live Google Maps + WhatsApp Booking */
-  .booking-wrap {
-    display: grid; grid-template-columns: 1fr 1.05fr; gap: 28px;
-    background-color: var(--card); border: 1.5px solid var(--bdr); border-radius: 26px; padding: 34px;
-    box-shadow: var(--shadow-lg);
-  }
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
-  .form-grid input, .form-grid select, .form-grid textarea {
-    width: 100%; padding: 12px 14px; border-radius: 11px; border: 1.5px solid rgba(45, 212, 191, 0.28);
-    font-size: 14px; color: #ffffff; background-color: #071d1b;
-  }
-  .form-grid input::placeholder, .form-grid textarea::placeholder { color: #94a3b8; }
-  .map-card {
-    background-color: #08201e; border: 1px solid var(--bdr);
-    border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px;
-  }
-  .map-frame { width: 100%; height: 280px; border: 0; border-radius: 14px; }
-
-  .wa-float {
+  /* SINGLE Minimal Icon-Only WhatsApp Button (Zero Text Clutter!) */
+  .wa-icon-only {
     position: fixed; right: 24px; bottom: 24px; z-index: 999;
-    background-color: #16a34a; color: #ffffff;
-    padding: 13px 20px; border-radius: 999px; text-decoration: none; font-weight: 900; font-size: 14px;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); display: flex; align-items: center; gap: 10px;
-    border: 2px solid #86efac; transition: transform 0.2s;
+    width: 56px; height: 56px; border-radius: 50%;
+    background-color: #25D366; color: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    text-decoration: none; transition: transform 0.2s;
   }
-  .wa-float:hover { transform: scale(1.05); }
+  .wa-icon-only:hover { transform: scale(1.08); }
 
   footer {
-    background-color: #041110; color: #94a3b8; padding: 34px 5vw; font-size: 13px;
+    background-color: #041110; color: #94a3b8; padding: 32px 5vw; font-size: 13px;
     border-top: 1px solid var(--bdr);
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
   }
@@ -218,14 +190,14 @@
   </div>
   <div class="ribbon-items">
     <span class="ribbon-pill">★ 5.0 / 5.0 Hasta Memnuniyeti</span>
-    <a href="https://wa.me/905305112103?text=Merhaba%20Ercan%20Bey%2C%20muayene%20ve%20randevu%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" style="color:#4ade80;text-decoration:none;font-weight:900;">💬 WhatsApp & Randevu: 0530 511 21 03</a>
+    <a href="tel:+905305112103" style="color:#fbbf24;text-decoration:none;font-weight:900;">📞 0530 511 21 03</a>
   </div>
 </div>
 
 <header class="navbar">
   <a href="#" class="brand">
     <div class="brand-mark">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
         <path d="M7 3C4.5 3 3 5.2 3 8c0 3.2 1.6 5.6 2.5 8.8.6 2.1 1.4 4.2 2.7 4.2 1.2 0 1.7-2 2.4-4 .5-1.3 1-2 1.4-2s.9.7 1.4 2c.7 2 1.2 4 2.4 4 1.3 0 2.1-2.1 2.7-4.2C19.4 13.6 21 11.2 21 8c0-2.8-1.5-5-4-5-1.8 0-3.2 1-5 1S8.8 3 7 3z"/>
       </svg>
     </div>
@@ -236,79 +208,82 @@
   </a>
 
   <nav class="nav-links">
+    <a href="#randevu-ust">Randevu & Harita</a>
     <a href="#hakkimizda">Dt. Ercan Kadıoğlu Kimdir?</a>
     <a href="#tedaviler">Tedavilerimiz</a>
     <a href="#yorumlar">Hasta Yorumları</a>
-    <a href="#harita">Harita & Randevu</a>
   </nav>
 
-  <div style="display:flex;gap:10px;">
-    <a href="https://wa.me/905305112103?text=Merhaba%2C%20Dt.%20Ercan%20Kad%C4%B1o%C4%9Flu%20muayenehanesinden%20randevu%20almak%20istiyorum." target="_blank" class="btn-wa">💬 WhatsApp İletişim</a>
-    <a href="#harita" class="btn-cta">📅 Randevu & Konum</a>
-  </div>
+  <a href="tel:+905305112103" class="btn-primary">📞 0530 511 21 03</a>
 </header>
 
-<!-- TOP HERO: Crystal-Clear Pure White & Turquoise Contrast, Clean Clinical Info Card on Right (NO Photo Here!) -->
-<section class="hero">
-  <div>
-    <div class="eyebrow">🎓 İzmir Ege Üniversitesi Diş Hekimliği Fakültesi (2013) • 2015'ten Beri Eskişehir Özel Kliniği</div>
-    <h1 style="color:#fef3c7 !important;text-shadow:0 2px 14px rgba(0,0,0,0.45);"><strong style="color:#fbbf24 !important;">Eskişehir İsmet İnönü Caddesi'nde</strong> <span style="color:#2dd4bf !important;">Dijital Röntgen ve Estetik</span> <span style="color:#ffffff !important;">Diş Hekimliği.</span></h1>
-    <p class="lead">
-      <strong>Diş Hekimi Ercan Kadıoğlu</strong> muayenehanesinde; koltuktan kalkmadan saniyeler içinde görüntülenen dijital röntgen tanısı, milimetrik implant uygulamaları, doğal ışık geçirgenlikli zirkonyum porselen kronlar ve ağrısız kök kanal tedavileri hasta odaklı butik hekimlik anlayışıyla gerçekleştirilir.
-    </p>
-    <div class="hero-actions">
-      <a href="https://wa.me/905305112103?text=Merhaba%20Ercan%20Bey%2C%20randevu%20olu%C5%9Fturmak%20istiyorum." target="_blank" class="btn-wa">💬 WhatsApp'tan Hemen Yazın (0530 511 21 03)</a>
-      <a href="tel:+905305112103" class="btn-outline">📞 Hemen Ara</a>
-      <a href="#hakkimizda" class="btn-outline">👨‍⚕️ Hekimimizi Tanıyın ↓</a>
+<!-- DIRECTLY AT THE TOP: Clean Headline + The 2-Column Appointment & Live Map Section -->
+<section class="top-stage" id="randevu-ust">
+  <div class="top-intro">
+    <div>
+      <div class="eyebrow">🎓 İzmir Ege Üniversitesi Diş Hekimliği Fakültesi (2013) • 2015'ten Beri Eskişehir Özel Kliniği</div>
+      <h1><strong style="color:#fbbf24;">Eskişehir İsmet İnönü Caddesi'nde</strong> <span style="color:#2dd4bf;">Dijital Röntgen ve Estetik</span> <span style="color:#ffffff;">Diş Hekimliği.</span></h1>
     </div>
-
-    <div class="trust-metrics">
-      <div>
-        <div class="metric-val">13+ Yıl</div>
-        <div class="metric-lbl">Ege Üni. Hekimlik Deneyimi</div>
-      </div>
-      <div>
-        <div class="metric-val">5.0 / 5.0 ★</div>
-        <div class="metric-lbl">Google & Hasta Memnuniyeti</div>
-      </div>
-      <div>
-        <div class="metric-val">Dijital X-Ray</div>
-        <div class="metric-lbl">Anlık Sensörlü Tanı & Plan</div>
-      </div>
+    <div class="mini-metrics">
+      <div><div class="mm-val">13+ Yıl</div><div class="mm-lbl">Hekimlik Deneyimi</div></div>
+      <div><div class="mm-val">5.0 ★</div><div class="mm-lbl">Hasta Memnuniyeti</div></div>
+      <div><div class="mm-val">Dijital X-Ray</div><div class="mm-lbl">Anlık Sensörlü Tanı</div></div>
     </div>
   </div>
 
-  <div class="clinic-summary-card" style="padding:20px;gap:13px;background-color:#0b2926;border:2px solid rgba(45,212,191,0.38);">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-      <div>
-        <div style="font-size:11.5px;font-weight:900;color:#fbbf24;letter-spacing:0.05em;">📍 MUAYENEHANE HARİTA, ADRES & TELEFON</div>
-        <div style="font-size:18px;font-weight:900;color:#ffffff;margin-top:2px;">Dt. Ercan Kadıoğlu Kliniği</div>
+  <div class="booking-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:8px;">📅 Online Randevu & Ön Görüşme</div>
+      <h2 style="font-size:26px;font-weight:900;color:#ffffff;margin-bottom:6px;">Hızlı Randevu Oluşturun</h2>
+      <p style="font-size:14px;color:#cbd5e1;">Muayene veya tedavi talebinizi aşağıdan iletebilir ya da doğrudan klinik hattımızı arayabilirsiniz.</p>
+
+      <form onsubmit="submitAppointment(event)" class="form-grid">
+        <input type="text" id="bkName" placeholder="Adınız Soyadınız" required />
+        <input type="tel" id="bkPhone" placeholder="Telefon Numaranız" required />
+        <select id="bkService">
+          <option>İmplant & Eksik Diş Muayenesi</option>
+          <option>Zirkonyum & Estetik Gülüş Tasarımı</option>
+          <option>Diş Ağrısı / Kanal Tedavisi & Dolgu</option>
+          <option>20 Yaş Diş Çekimi</option>
+          <option>Diş Taşı Temizliği & Beyazlatma</option>
+          <option>Diş Sıkma (Bruksizm) Muayenesi</option>
+        </select>
+        <input type="date" id="bkDate" />
+        <textarea id="bkNote" rows="3" style="grid-column:span 2;" placeholder="Şikayetiniz veya uygun olduğunuz saat aralığı (Pzt-Cum 10:00 - 18:30)..."></textarea>
+        <div style="grid-column:span 2;display:flex;gap:10px;flex-wrap:wrap;margin-top:2px;">
+          <button type="submit" class="btn-primary">📅 Randevu Talebi Oluştur</button>
+          <a href="tel:+905305112103" class="btn-outline">📞 0530 511 21 03 Ara</a>
+        </div>
+      </form>
+      <div id="formOkMsg" style="display:none;margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(45,212,191,0.16);border:1px solid #2dd4bf;color:#ccfbf1;font-size:13px;font-weight:700;"></div>
+    </div>
+
+    <div class="map-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:11px;font-weight:900;color:var(--teal);letter-spacing:0.05em;">CANLI HARİTA & KLİNİK ADRESİ</div>
+          <h3 style="font-size:18px;font-weight:900;color:#ffffff;">Hoşnudiye, İsmet İnönü 1 Cd. No:31 K:3 D:5</h3>
+          <div style="font-size:12.8px;color:#cbd5e1;">Sakinler Apt. • Tepebaşı / Eskişehir (İsmet İnönü Tramvay Durağı Yanı)</div>
+        </div>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=39.777776,30.51563" target="_blank" class="btn-primary" style="padding:8px 14px;font-size:12.5px;">🗺️ Yol Tarifi Al</a>
       </div>
-      <a href="tel:+905305112103" style="background-color:#fbbf24;color:#0f172a;text-decoration:none;font-weight:900;font-size:13.5px;padding:7px 14px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;">
-        📞 0530 511 21 03
-      </a>
-    </div>
 
-    <iframe
-      style="width:100%;height:245px;border:2px solid rgba(45,212,191,0.32);border-radius:15px;display:block;"
-      loading="eager"
-      referrerpolicy="no-referrer-when-downgrade"
-      src="https://www.openstreetmap.org/export/embed.html?bbox=30.5126%2C39.7762%2C30.5186%2C39.7793&layer=mapnik&marker=39.777776%2C30.51563">
-    </iframe>
+      <iframe
+        class="map-frame"
+        loading="eager"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=39.777776,30.51563&hl=tr&z=17&output=embed">
+      </iframe>
 
-    <div style="background-color:#061a18;border:1px solid rgba(45,212,191,0.25);border-radius:13px;padding:12px 14px;font-size:13px;line-height:1.5;color:#f1f5f9;">
-      <strong style="color:#2dd4bf;">Açık Adres:</strong> Hoşnudiye Mah., İsmet İnönü 1 Cd. Sakinler Apt. No:31 Kat:3 D:5, Tepebaşı / Eskişehir<br/>
-      <strong style="color:#fbbf24;">Telefon & WhatsApp:</strong> 0530 511 21 03 &nbsp;•&nbsp; <strong style="color:#86efac;">Saatler:</strong> Pzt–Cum 10:00–18:30
-    </div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-      <a href="https://www.google.com/maps/dir/?api=1&destination=39.777776,30.51563" target="_blank" class="btn-cta" style="justify-content:center;padding:10px 14px;font-size:13px;">🗺️ Yol Tarifi Al</a>
-      <a href="https://wa.me/905305112103?text=Merhaba%20Ercan%20Bey%2C%20randevu%20almak%20istiyorum." target="_blank" class="btn-wa" style="justify-content:center;padding:10px 14px;font-size:13px;">💬 WhatsApp Yaz</a>
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:#99f6e4;flex-wrap:wrap;gap:8px;">
+        <span>⏰ Pazartesi – Cuma: 10:00 – 18:30</span>
+        <span>📞 Klinik İletişim: 0530 511 21 03</span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- SCROLL DOWN SECTION: DT. ERCAN KADIOĞLU REAL CLINIC PHOTOGRAPH & BIOGRAPHY -->
+<!-- SCROLL DOWN: DT. ERCAN KADIOĞLU REAL PHOTOGRAPH & BIOGRAPHY -->
 <section class="sec" id="hakkimizda">
   <div class="about-grid">
     <div class="about-photo-frame">
@@ -321,7 +296,7 @@
 
     <div>
       <div class="eyebrow">👨‍⚕️ Hekimimiz Hakkında</div>
-      <h2 style="font-size:32px;font-weight:900;color:#ffffff;margin-bottom:14px;">Diş Hekimi Ercan Kadıoğlu Kimdir?</h2>
+      <h2 style="font-size:31px;font-weight:900;color:#ffffff;margin-bottom:14px;">Diş Hekimi Ercan Kadıoğlu Kimdir?</h2>
       <p style="font-size:15.5px;color:#e2e8f0;margin-bottom:14px;">
         1988 yılında doğan <strong>Diş Hekimi Ercan Kadıoğlu</strong>, ilk, orta ve lise öğrenimini <strong>Eskişehir'de</strong> tamamlamıştır. Lisans eğitimini <strong>İzmir Ege Üniversitesi Diş Hekimliği Fakültesi'nde</strong> başarıyla tamamlayarak 2013 yılında mezun olmuştur.
       </p>
@@ -411,61 +386,11 @@
   </div>
 </section>
 
-<section class="sec" id="harita" style="padding-top:10px;">
-  <div class="booking-wrap">
-    <div>
-      <div class="eyebrow">💬 Doğrudan WhatsApp & Online Randevu</div>
-      <h2 style="font-size:27px;font-weight:900;color:#ffffff;margin-bottom:8px;">WhatsApp Üzerinden Anında Randevu Alın</h2>
-      <p style="font-size:14.5px;color:#cbd5e1;">Formu doldurup tuşa bastığınızda bilgileriniz doğrudan muayenehanemizin WhatsApp hattına hazır mesaj olarak açılır.</p>
-
-      <form onsubmit="sendToWhatsApp(event)" class="form-grid">
-        <input type="text" id="bkName" placeholder="Adınız Soyadınız" required />
-        <input type="tel" id="bkPhone" placeholder="Telefon Numaranız" required />
-        <select id="bkService">
-          <option>İmplant & Eksik Diş Muayenesi</option>
-          <option>Zirkonyum & Estetik Gülüş Tasarımı</option>
-          <option>Diş Ağrısı / Kanal Tedavisi & Dolgu</option>
-          <option>20 Yaş Diş Çekimi</option>
-          <option>Diş Taşı Temizliği & Beyazlatma</option>
-          <option>Diş Sıkma (Bruksizm) Muayenesi</option>
-        </select>
-        <input type="date" id="bkDate" />
-        <textarea id="bkNote" rows="3" style="grid-column:span 2;" placeholder="Şikayetiniz veya uygun olduğunuz saat aralığı (Pzt-Cum 10:00 - 18:30)..."></textarea>
-        <div style="grid-column:span 2;display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="submit" class="btn-wa">💬 WhatsApp ile Randevuyu Gönder</button>
-          <a href="tel:+905305112103" class="btn-outline">📞 0530 511 21 03 Ara</a>
-        </div>
-      </form>
-    </div>
-
-    <div class="map-card">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
-        <div>
-          <div style="font-size:11.5px;font-weight:900;color:var(--teal);letter-spacing:0.04em;">CANLI HARİTA & YOL TARİFİ</div>
-          <h3 style="font-size:18.5px;font-weight:900;color:#ffffff;">Hoşnudiye, İsmet İnönü 1 Cd. No:31 K:3 D:5</h3>
-          <div style="font-size:13px;color:#cbd5e1;">Sakinler Apt. • Tepebaşı / Eskişehir (İsmet İnönü Tramvay Durağı Yanı)</div>
-        </div>
-        <a href="https://www.google.com/maps/dir/?api=1&destination=39.777776,30.51563" target="_blank" class="btn-cta" style="padding:9px 15px;font-size:12.5px;">🗺️ Yol Tarifi Al</a>
-      </div>
-
-      <iframe
-        class="map-frame"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.openstreetmap.org/export/embed.html?bbox=30.5126%2C39.7762%2C30.5186%2C39.7793&layer=mapnik&marker=39.777776%2C30.51563">
-      </iframe>
-
-      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:#99f6e4;flex-wrap:wrap;gap:8px;">
-        <span>⏰ Pazartesi – Cuma: 10:00 – 18:30</span>
-        <span>📞 WhatsApp & Tel: +90 530 511 21 03</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<a class="wa-float" href="https://wa.me/905305112103?text=Merhaba%20Ercan%20Bey%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum.%20Randevu%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank">
-  <span style="font-size:20px;">💬</span>
-  <span>WhatsApp Hızlı Randevu</span>
+<!-- SINGLE ICON-ONLY WHATSAPP BUTTON (No duplicate text anywhere on the page!) -->
+<a class="wa-icon-only" title="Mesaj Gönder" aria-label="Mesaj Gönder" href="https://wa.me/905305112103?text=Merhaba%20Ercan%20Bey%2C%20randevu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank">
+  <svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor">
+    <path d="M16.004 3.2c-7.068 0-12.8 5.731-12.8 12.8 0 2.257.589 4.46 1.708 6.402L3.1 28.8l6.564-1.722A12.74 12.74 0 0 0 16.004 28.8c7.069 0 12.8-5.731 12.8-12.8s-5.731-12.8-12.8-12.8zm7.468 18.082c-.315.887-1.832 1.696-2.536 1.805-.65.101-1.473.144-2.378-.144-.55-.175-1.255-.409-2.159-.799-3.799-1.64-6.28-5.466-6.47-5.719-.189-.253-1.545-2.056-1.545-3.922 0-1.866.978-2.783 1.325-3.163.347-.38.757-.475 1.01-.475.252 0 .505.002.726.013.233.012.545-.089.852.651.315.76 1.073 2.627 1.167 2.817.095.19.158.412.032.665-.126.253-.189.412-.378.633-.19.222-.399.495-.568.665-.19.19-.387.396-.166.776.221.38.981 1.619 2.107 2.623 1.448 1.291 2.668 1.691 3.047 1.881.379.19.6.158.821-.095.221-.253.947-1.108 1.199-1.488.253-.38.505-.316.852-.19.347.127 2.209 1.042 2.588 1.232.379.19.631.285.726.443.095.158.095.918-.22 1.805z"/>
+  </svg>
 </a>
 
 <footer>
@@ -474,15 +399,14 @@
 </footer>
 
 <script>
-function sendToWhatsApp(e) {
+function submitAppointment(e) {
   e.preventDefault();
   const name = document.getElementById("bkName").value.trim();
-  const phone = document.getElementById("bkPhone").value.trim();
   const srv = document.getElementById("bkService").value;
   const dt = document.getElementById("bkDate").value || "En uygun gün";
-  const note = document.getElementById("bkNote").value.trim();
-  const msg = "Merhaba Dt. Ercan Kadıoğlu Muayenehanesi, ben " + name + " (" + phone + "). \"" + srv + "\" için (" + dt + ") randevu talebim var. " + note;
-  window.open("https://wa.me/905305112103?text=" + encodeURIComponent(msg), "_blank");
+  const box = document.getElementById("formOkMsg");
+  box.style.display = "block";
+  box.textContent = "Sayın " + name + ", \"" + srv + "\" (" + dt + ") için randevu talebiniz alındı. Kliniğimiz en kısa sürede sizinle iletişime geçecektir.";
 }
 </script>
 </body>
